@@ -1,16 +1,72 @@
-# 口播导演工作台 · Talking Head Studio
+# Talking Head Studio · 口播导演工作台
 
-从稿件、提词和录制计划开始，把一条口播做成可发布的视频。你可以使用完整的三阶段流程，也可以从已有定稿或已经粗剪好的视频开始。
+[![Talking Head Studio，稿件、提词、剪辑与成片](docs/media/cover.jpg)](https://dshdisk.acks.com.cn/releases/creator-skills/2026-11/index.html#case)
 
-当前工作台与 Skill 为 **V3.22.0**，配套 **VisionBuddy 1.3.1**。通用 Skill ZIP 可在已安装 Python 的 Windows 和 macOS 使用。带 Python 的平台安装包以各版发行页列出的文件为准。
+<p>
+  <a href="https://github.com/shynloc/talking-head-studio/releases/tag/v3.22.0"><img src="docs/media/release.png" height="25" alt="Studio v3.22.0"></a>
+  <a href="https://github.com/shynloc/talking-head-studio/releases/tag/v3.22.0"><img src="docs/media/platform.png" height="25" alt="Platform Windows / macOS"></a>
+  <a href="https://github.com/shynloc/talking-head-studio/blob/main/SKILL.md"><img src="docs/media/agent.png" height="25" alt="Agent Codex / WorkBuddy"></a>
+  <a href="https://github.com/shynloc/talking-head-studio/actions/workflows/visionbuddy-pair.yml"><img alt="两个仓库的素材兼容性检查" src="https://github.com/shynloc/talking-head-studio/actions/workflows/visionbuddy-pair.yml/badge.svg?branch=main"></a>
+</p>
 
-[下载安装包与 Skill](https://github.com/shynloc/talking-head-studio/releases/latest)
+把稿子放进提词器，录完删掉多余的停顿，给讲操作的那一句加上演示，再导出 MP4。**已经有粗剪也能直接开始**，到字幕页改字、补画面就行。
 
-[功能](#功能) · [实现原理](#实现原理) · [安装部署](#安装部署) · [使用步骤](#使用步骤) · [与-agent-协作](#与-agent-协作) · [faq](#faq)
+**[下载 Windows x64 安装包](https://github.com/shynloc/talking-head-studio/releases/download/v3.22.0/talking-head-studio-v3.22.0-windows-x64.zip)**　·　**[下载通用 Skill ZIP](https://github.com/shynloc/talking-head-studio/releases/download/v3.22.0/talking-head-studio-v3.22.0.zip)**　·　[观看 90 秒案例](https://dshdisk.acks.com.cn/releases/creator-skills/2026-11/index.html#case)
+
+## 看一条实际做出来的视频
+
+**《讲到旋钮，镜头给谁？》** 开头让 Deecy 对着观众说话。讲到麦克风旋钮时，演示占满画面，人物退到角落。这个案例把工作台、VisionBuddy 的真实界面和最后的成片剪到了一起。点击动图可以看有声完整版。
+
+[![案例节选，Deecy 从人物口播切到逐句配画面和镜头演示](docs/media/case-preview.gif)](https://dshdisk.acks.com.cn/releases/creator-skills/2026-11/index.html#case)
+
+## 从你手上已有的东西开始
+
+| 手上有 | 在工作台里怎么走 |
+| --- | --- |
+| 一篇稿子，还没录 | 从「有稿件」开始，分好提词页，给难讲的句子留录制提醒，按页录制。 |
+| 一段刚录完的原片 | 转写或导入字幕，听一遍建议剪掉的停顿，保留想要的呼吸，再统一校字。 |
+| 已经剪好的视频 | 选「已剪好，只加字幕」保留原有节奏；需要演示时再进入完整编排。 |
+| 一包 VisionBuddy 素材 | 在时间线选「导入 VisionBuddy」，按时间码或原句检查摆放，确认后加入草稿。 |
+
+**三种构图可以直接用日常语言指定。** 人物为主时，演示贴在口播画面上；演示为主时，讲述者退到小窗，绿幕素材可去背；两种穿插时，可以点名某几句，把其余镜头交给助手。
+
+> 开场和总结让我出镜。说到“轻轻拧一下旋钮”时，把麦克风放大，我在右下角。其余你来安排。
+
+## 在时间线上核对落点
+
+从 VisionBuddy 导入时，先看这句对应哪一段、动画出现在哪一侧，再点加入。下图是上面案例里实际使用的工程。
+
+![工作台时间线，麦克风画面放在贴图轨，原口播与字幕保留在各自轨道](docs/media/timeline.webp)
+
+<details>
+<summary>查看导入前的摆放检查截图</summary>
+
+![导入 VisionBuddy ZIP 时的摆放检查，列出原句、剪后时间和人物小窗位置](docs/media/import-check.webp)
+
+</details>
+
+导出 MP4 前可以从这一句开始试看。要交给剪辑师，可以导出剪辑素材包；配置对应工具后，还能交接给 ChatCut 或生成剪映草稿。
+
+## 安装与第一次使用
+
+| 环境 | 首次安装 |
+| --- | --- |
+| Windows x64 | [下载带 Python 安装程序的 ZIP](https://github.com/shynloc/talking-head-studio/releases/download/v3.22.0/talking-head-studio-v3.22.0-windows-x64.zip)，完整解压，双击 `安装并打开工作台.cmd`。 |
+| 已有 Python 3.10–3.13 的 Windows 或 macOS | [下载通用 ZIP](https://github.com/shynloc/talking-head-studio/releases/download/v3.22.0/talking-head-studio-v3.22.0.zip)。Windows 运行 `安装工作台.cmd`，macOS 在解压目录运行 `/bin/bash ./install_macos.command`。 |
+| 让 Codex 调用 Skill | 在通用包内，Windows 双击 `安装更新Skill.cmd`；macOS 用已安装的受支持 Python 运行 `python3 -X utf8 scripts/install.py`。重新打开 Codex 对话。 |
+
+试试对助手说 **“用 `$talking-head-studio` 打开工作台。我有一段剪好的口播和 SRT，先带我校对第一句。”** [发行说明与 SHA-256](https://github.com/shynloc/talking-head-studio/releases/tag/v3.22.0) · [文件站备用下载](https://dshdisk.acks.com.cn/releases/creator-skills/2026-11/index.html#studio-dl)
+
+已有粗剪，只想制作演示动画？[VisionBuddy 独立 Skill](https://github.com/shynloc/acks-video-visionbuddy) 可以逐句选画面、导出透明素材，再导回这里。
+
+## 操作手册与技术参考
+
+<details>
+<summary><strong>画面主次、素材词库与 VisionBuddy 时间线导入</strong></summary>
 
 ## 这条视频主要看谁
 
-从当前源码运行工作台时，可以选择「人物画面为主」「演示动画为主」或「两种穿插」。比如，直接告诉助手：“开场和总结看我，中间导入素材时看屏幕，其余你来定。”助手会保留点名的段落，在操作画面上安排人物小窗。也可以在「构图与字幕设置」改整片方向，或在时间线上打开画面片段，单独改「这段主要看什么」。方向随工程保存。
+运行 V3.22.0 工作台时，可以选择「人物画面为主」「演示动画为主」或「两种穿插」。比如，直接告诉助手：“开场和总结看我，中间导入素材时看屏幕，其余你来定。”助手会保留点名的段落，在操作画面上安排人物小窗。也可以在「构图与字幕设置」改整片方向，或在时间线上打开画面片段，单独改「这段主要看什么」。方向随工程保存。
 
 ## 只做口播素材
 
@@ -59,6 +115,10 @@
 
 解压后，把透明 PNG 或带 Alpha 的 ProRes 4444 MOV 放在视频上方的轨道，按「原句对照.txt」对齐。现成动效由工作台按 960 × 360、25 fps 绘制；现做素材保留自己的画幅。动画的移动和缩放可直接在剪辑软件里调整。要修改字、模型或动作时，使用随包的素材搭配或相应源件。换电脑时在「打开已有搭配」选择整个 ZIP，恢复后可再次导出。
 
+</details>
+
+<details>
+<summary><strong>功能总览、实现原理与运行依赖</strong></summary>
 
 ## 功能
 
@@ -85,6 +145,11 @@ flowchart LR
 - **从 HTML 渲染透明叠加层。** 内嵌 HTML Creator Studio 的帧函数驱动流程动画，Playwright 按帧截取画面，FFmpeg 合成视频、字幕和音轨。GIF 工厂轻动效把用户提供的 PNG 转为 GIF。
 - **工作台在本机运行。** 服务默认监听 `127.0.0.1:8765`。项目、原片引用、导出和模型配置由本机管理。AI 润稿可以由用户选择的 Agent 领取待办，也可配置兼容的 Chat Completions 服务，将稿件发往指定模型。
 
+</details>
+
+<details>
+<summary><strong>分平台安装、升级、录制与导出步骤</strong></summary>
+
 ## 安装部署
 
 ### Windows
@@ -93,7 +158,7 @@ flowchart LR
 
 ### macOS
 
-打开 DMG，把「口播导演工作台」拖入「应用程序」并打开。如果需要 Python，跟随系统安装窗口操作。标有 `macos-preview` 的映像是本地签名预览构建，Developer ID 签名与 Apple 公证的版本使用 `macos.dmg` 文件名。系统阻止预览版时，可使用通用 ZIP 并从解压目录运行 `/bin/bash ./install_macos.command`。
+如果所选发行版提供 DMG，打开映像，把「口播导演工作台」拖入「应用程序」并打开。如果需要 Python，跟随系统安装窗口操作。标有 `macos-preview` 的映像是本地签名预览构建，Developer ID 签名与 Apple 公证的版本使用 `macos.dmg` 文件名。系统阻止预览版时，可使用通用 ZIP 并从解压目录运行 `/bin/bash ./install_macos.command`。
 
 ### 通用 ZIP
 
@@ -185,6 +250,11 @@ Whisper 用于录制后的转写。提词器的实时跟读使用另一套本地
 
 Claude Code、Claude 客户端及支持本地 stdio MCP 的编辑器，可运行 `python scripts/studio.py agent-config --agent claude-code` 获取当前电脑绝对路径的 MCP 配置。将助手名分别替换为 `claude-desktop`、`workbuddy`、`trae` 或 `traework`。使用自定义端口时，在子命令前传入 `--url http://127.0.0.1:端口`。工作台只在本机保存原对话地址。关于会话 ID 可参考 [Claude Code CLI](https://code.claude.com/docs/en/cli-reference)。
 
+</details>
+
+<details>
+<summary><strong>Codex、WorkBuddy 与外部剪辑工具交接</strong></summary>
+
 ## 与 Agent 协作
 
 本仓库根目录包含 [主 Skill](SKILL.md)。你可以直接使用浏览器工作台，也可以把整个仓库作为本地 Skill 安装到 Codex，并保持本机工作台运行。
@@ -215,6 +285,11 @@ Codex 用户还可点「连接 Codex 原对话」，把连接指令粘贴到项�
 ```
 
 使用自定义端口时，把 `--url http://127.0.0.1:8767` 放在子命令之前。项目编号与任务编号由 CLI 返回。
+
+</details>
+
+<details>
+<summary><strong>常见问题、实测范围和第三方组件</strong></summary>
 
 ## FAQ
 
@@ -317,3 +392,5 @@ Windows 与 Apple 芯片 macOS 已用完整包、轻量包和 v1 旧包做双向
 从已提交的发行源码运行 `python scripts/package_release.py --output dist`，再运行 `python packaging/build_installers.py windows --archive dist/talking-head-studio-v3.22.0.zip --out native`。Mac 构建时将平台参数改为 `macos`。构建器使用 Python 官方安装程序及固定 SHA-256。Mac 应用包含 Intel 和 Apple 芯片可执行文件。[Python 安装程序来源](https://www.python.org/downloads/release/python-31314/)
 
 有 Developer ID 的发布者可在 Mac 钥匙串中配置签名身份和 notarytool 配置，构建时提供 `--identity` 与 `--notary-profile`。发布流程会分别签署应用和磁盘映像，等待 Apple 接受并附加公证票据。GitHub Actions 可通过仓库 Secrets 配置相同流程。[Apple 公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+
+</details>

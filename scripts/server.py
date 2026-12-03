@@ -12,6 +12,7 @@ from codex_handoff import CodexHandoff
 from runtime import configure_tool_path, data_lock, default_data_dir
 from speech_live import LiveSpeech
 import v2_api
+import theme_web
 import agent_api
 import motion_package
 import motion_samples
@@ -53,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):pass
 
     def get_path(self, path, query):
+        if theme_web.route(self):
+            return
         if path == '/api/motion/library-source':
             state = self.server.library.status()
             if query.get('refresh') == ['1']:
@@ -155,6 +158,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def handle_post(self):
         try:
+            if theme_web.route(self):
+                return
             if self.path == '/api/projects/import':
                 from project_bundle import import_bundle
                 size = int(self.headers.get('Content-Length', 0))

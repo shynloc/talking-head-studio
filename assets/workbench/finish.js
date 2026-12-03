@@ -167,11 +167,16 @@ function finishSampleForm(review, state, replace = false) {
 
 function finishFinal(review, final) {
   localStorage.removeItem('studio-review-'+review.projectId);
+  const themeKey='studio-theme-offer/'+review.projectId+'/'+final.id;
+  const themeUrl='/themes/?project='+encodeURIComponent(review.projectId)+'&media='+encodeURIComponent(final.id);
   if (!finishPanel(review, `<h3>成片已导出</h3>
       <video class="finish-video" controls playsinline preload="metadata" src="${finishURL(review,final.id)}" aria-label="完整成片"></video>
       <div class="action-row"><a class="key" href="${finishURL(review,final.id,true)}">下载完整成片</a>
       <button class="ghost" id="finish-review-again">回看预览</button>
-      <button class="ghost" id="finish-edit">回工作台</button></div>`))return;
+      <button class="ghost" id="finish-edit">回工作台</button></div>
+      <section id="theme-offer" ${localStorage.getItem(themeKey)?'hidden':''}><p>要把这次的画面风格存进「我的主题」吗？下次可以看截图选回。</p>
+      <div class="action-row"><a class="key" id="save-theme" href="${themeUrl}">存为主题</a><button class="ghost" id="skip-theme">这次跳过</button></div></section>`))return;
+  $('#skip-theme').onclick=()=>{localStorage.setItem(themeKey,'skipped');$('#theme-offer').hidden=true};
   $('#finish-edit').onclick=closeDialog;
   $('#finish-review-again').onclick=()=>{
     review.preferFinal=false;

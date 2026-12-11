@@ -14,6 +14,7 @@ import zipfile
 
 from PIL import Image
 from agent_client import AgentClient
+from agent_hosts import AGENTS
 from core import ROOT
 from launch import LOCAL_HTTP, request_json
 from runtime import configure_tool_path
@@ -197,7 +198,7 @@ def main():
             )
     p = sub.add_parser("deliver")
     p.add_argument("task")
-    p.add_argument("--agent", choices=("codex", "workbuddy"), required=True)
+    p.add_argument("--agent", choices=tuple(AGENTS), required=True)
     p.add_argument("--receipt", required=True)
     p.add_argument("--url", default="http://127.0.0.1:8765")
     p.add_argument("--media", type=Path, required=True)

@@ -51,7 +51,7 @@ def main():
     claim.add_argument('--ascii-json', action='store_true', help='输出 ASCII JSON，兼容旧版 PowerShell 管道')
     result=sub.add_parser('agent-complete');result.add_argument('id');result.add_argument('--agent', choices=tuple(AGENTS), required=True)
     result.add_argument('--receipt', required=True);result.add_argument('--file', required=True)
-    delivery=sub.add_parser('agent-deliver');delivery.add_argument('task');delivery.add_argument('--agent',choices=('workbuddy','codex'),required=True)
+    delivery=sub.add_parser('agent-deliver');delivery.add_argument('task');delivery.add_argument('--agent',choices=tuple(AGENTS),required=True)
     delivery.add_argument('--receipt',required=True);delivery.add_argument('--media',type=Path,required=True);delivery.add_argument('--source',type=Path,action='append',default=[])
     bind=sub.add_parser('agent-bind');bind.add_argument('project');bind.add_argument('--replace', action='store_true')
     args=p.parse_args()
